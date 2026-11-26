@@ -1,14 +1,17 @@
 {
-  "experimentalServices": {
+  "services": {
     "frontend": {
-      "entrypoint": "frontend",
-      "routePrefix": "/",
+      "root": "frontend/",
       "framework": "vite"
     },
     "backend": {
-      "entrypoint": "backend/src/server.ts",
-      "routePrefix": "/_/backend",
-      "framework": "express"
+      "root": "backend/",
+      "framework": "express",
+      "entrypoint": "src/server.ts"
     }
-  }
+  },
+  "rewrites": [
+    { "source": "/_/backend/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
 }

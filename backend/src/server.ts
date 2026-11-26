@@ -28,8 +28,10 @@ app.get('/health', (req, res) => {
 
 app.use('/api/offres', offresRouter);
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
 
 export default app;

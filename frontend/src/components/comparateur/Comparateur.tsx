@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { GitCompare, Building2, Zap, ArrowLeft, X, AlertCircle, RefreshCw } from 'lucide-react';
 import axios from 'axios';
+import { API_BASE_URL } from '../../config/api';
 import type { Filters, Offer, OfferCategory } from '../../types';
 import FiltersPanel from './Filters';
 import OfferCard from './OfferCard';
@@ -107,7 +108,7 @@ export default function Comparateur({ initialCompare = [] }: ComparateurProps) {
     setLoading(true);
     setError(null);
     try {
-      const { data } = await axios.get<Offer[]>('/_/backend/api/offres');
+      const { data } = await axios.get<Offer[]>(`${API_BASE_URL}/offres`);
       setOffers(data);
     } catch {
       setError("Impossible de charger les offres. Vérifiez que le serveur backend est démarré.");

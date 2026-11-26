@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calculator, ChevronDown, Info, TrendingDown, HelpCircle, X, RefreshCw } from 'lucide-react';
+import { API_BASE_URL } from '../../config/api';
 import type { Offer, TCOResult } from '../../types';
 
 const DURATION = 24;
@@ -53,7 +54,7 @@ export default function SimulateurTCO({ preselectedId }: SimulateurTCOProps) {
     setLoading(true);
     setError(null);
     try {
-      const { data } = await axios.get<Offer[]>('/_/backend/api/offres');
+      const { data } = await axios.get<Offer[]>(`${API_BASE_URL}/offres`);
       setOffers(data);
       const initial = preselectedId && data.find((o) => o.id === preselectedId)
         ? preselectedId
